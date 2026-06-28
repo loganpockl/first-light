@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>First Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#eceae3;
+    --card:#f7f5f0;
+    --card-2:#f1eee7;
+    --ink:#23272e;
+    --ink-soft:#5d636b;
+    --ink-faint:#8c9097;
+    --line:#dcd7cc;
+    --line-soft:#e6e2d8;
+    --predawn:#1e2536;
+    --predawn-2:#2c3a55;
+    --glow-1:#e7ad7a;
+    --glow-2:#f3d3a6;
+    --sage:#7f9587;
+    --sage-deep:#566b5f;
+    --sage-tint:#e6ece6;
+    --clay:#bd7a52;
+    --radius:16px;
+    --radius-sm:11px;
+    --shadow:0 1px 2px rgba(30,37,54,.04), 0 8px 24px rgba(30,37,54,.06);
+    --maxw:720px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .display{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;}
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px 64px;}
+
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(236,234,227,.86);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+    padding:14px 0 0;
+  }
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:0 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .brand{display:flex;align-items:baseline;gap:9px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--glow-1),var(--clay));box-shadow:0 0 0 4px rgba(231,173,122,.18);transform:translateY(-1px);}
+  .brand h1{font-size:21px;font-weight:600;letter-spacing:.2px;margin:0;}
+  .brand .sub{font-size:12.5px;color:var(--ink-faint);letter-spacing:.3px;}
+  .gear{appearance:none;border:none;background:transparent;color:var(--ink-faint);font-size:19px;cursor:pointer;padding:4px 6px;border-radius:8px;line-height:1;}
+  .gear:hover{color:var(--ink-soft);background:var(--card-2);}
+
+  nav.tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid var(--line);
+    background:var(--card);color:var(--ink-soft);
+    font-family:inherit;font-size:14px;font-weight:500;
+    padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s,transform .05s;
+  }
+  .tab:hover{border-color:var(--sage);color:var(--ink);}
+  .tab[aria-selected="true"]{background:var(--sage-deep);border-color:var(--sage-deep);color:#f4f6f2;}
+  .tab:active{transform:translateY(1px);}
+
+  /* ---------- panels ---------- */
+  .panel{display:none;padding-top:8px;animation:rise .4s ease both;}
+  .panel.active{display:block;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .lede{color:var(--ink-soft);font-size:15.5px;margin:2px 0 22px;max-width:54ch;}
+  .lede b{color:var(--ink);font-weight:600;}
+
+  .sectiontitle{font-family:"Fraunces",serif;font-size:15px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--sage-deep);margin:30px 0 12px;}
+  .sectiontitle:first-of-type{margin-top:6px;}
+
+  /* ---------- dawn banner (signature) ---------- */
+  .dawn{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(157deg,var(--predawn) 0%,var(--predawn-2) 48%,#5d5560 74%,var(--glow-1) 122%);
+    color:#f1ece6;padding:26px 24px 24px;margin:6px 0 26px;box-shadow:var(--shadow);
+  }
+  .dawn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--glow-2),transparent);opacity:.7;}
+  .dawn .eyebrow{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(243,211,166,.92);margin:0 0 8px;}
+  .dawn .greet{font-family:"Fraunces",serif;font-size:27px;font-weight:500;line-height:1.18;margin:0;}
+  .dawn .date{font-size:13.5px;color:rgba(241,236,230,.74);margin-top:9px;letter-spacing:.2px;}
+  .dawn .streak{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;color:rgba(241,236,230,.9);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;}
+  .dawn .streak b{color:var(--glow-2);font-weight:600;}
+
+  /* ---------- cards & fields ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 19px;margin-bottom:14px;box-shadow:var(--shadow);}
+  .card.tight{padding:16px;}
+  .q{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 3px;}
+  .q .num{font-family:"Fraunces",serif;color:var(--sage-deep);margin-right:8px;font-weight:600;}
+  .hint{font-size:13.5px;color:var(--ink-faint);margin:0 0 11px;line-height:1.5;}
+
+  input[type=text], textarea, select{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  textarea{resize:vertical;min-height:72px;line-height:1.55;}
+  input[type=text]::placeholder, textarea::placeholder{color:#aeb2b0;}
+  input[type=text]:focus, textarea:focus, select:focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 3px rgba(127,149,135,.2);}
+  .row3 input{margin-bottom:8px;}
+  .row3 input:last-child{margin-bottom:0;}
+  .fieldgap{margin-bottom:12px;}
+  label.mini{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft);margin:0 0 5px;}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-family:inherit;font-size:13.5px;font-weight:500;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .14s;}
+  .chip:hover{border-color:var(--sage);color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--sage-deep);border-color:var(--sage-deep);color:#f4f6f2;}
+  .scale{display:flex;gap:6px;}
+  .scale .chip{flex:1;text-align:center;padding:8px 0;}
+
+  /* buttons */
+  .btn{appearance:none;font-family:inherit;font-size:14.5px;font-weight:600;border-radius:var(--radius-sm);padding:10px 17px;cursor:pointer;border:1px solid transparent;transition:all .15s;}
+  .btn-primary{background:var(--sage-deep);color:#f4f6f2;}
+  .btn-primary:hover{background:#48594f;}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink-soft);}
+  .btn-ghost:hover{border-color:var(--sage);color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+
+  /* saved toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--predawn);color:#eef0f4;font-size:13.5px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.2);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* capture list */
+  .caprow{display:flex;flex-direction:column;gap:9px;background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:9px;}
+  .caprow.done{opacity:.5;}
+  .captext{font-size:15px;line-height:1.5;}
+  .caprow.done .captext{text-decoration:line-through;}
+  .capmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .captime{font-size:12px;color:var(--ink-faint);margin-right:auto;}
+  .tg{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-faint);font-family:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;cursor:pointer;transition:all .13s;}
+  .tg:hover{color:var(--ink);border-color:var(--sage);}
+  .tg.on{color:#fff;border-color:var(--sage-deep);background:var(--sage-deep);}
+  .tg.do.on{background:var(--sage-deep);border-color:var(--sage-deep);}
+  .tg.decide.on{background:#6d6a86;border-color:#6d6a86;}
+  .tg.delegate.on{background:#5d7c86;border-color:#5d7c86;}
+  .tg.drop.on{background:#9a9088;border-color:#9a9088;}
+  .iconbtn{appearance:none;border:none;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:15px;padding:4px 6px;border-radius:7px;line-height:1;}
+  .iconbtn:hover{color:var(--ink);background:rgba(0,0,0,.04);}
+  .empty{color:var(--ink-faint);font-size:14px;font-style:italic;padding:6px 2px;}
+
+  /* routine / care editable lists */
+  .listrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line-soft);}
+  .listrow:last-child{border-bottom:none;}
+  .check{appearance:none;flex:0 0 auto;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;cursor:pointer;background:var(--card-2);position:relative;transition:all .14s;}
+  .check:checked{background:var(--sage-deep);border-color:var(--sage-deep);}
+  .check:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .listrow .ltext{flex:1;font-size:15px;border:none;background:transparent;padding:4px 2px;}
+  .listrow .ltext:focus{box-shadow:none;border-bottom:1px solid var(--sage);border-radius:0;background:transparent;}
+  .listrow .ltime{flex:0 0 64px;font-size:13px;color:var(--ink-faint);border:none;background:transparent;text-align:right;padding:4px 2px;}
+  .listrow .ltime:focus{box-shadow:none;}
+  .additem{display:flex;gap:8px;margin-top:12px;}
+  .additem input{flex:1;}
+
+  /* skills reference */
+  .skill{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card-2);margin-bottom:10px;overflow:hidden;}
+  .skill summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:baseline;gap:12px;}
+  .skill summary::-webkit-details-marker{display:none;}
+  .skill .abbr{font-family:"Fraunces",serif;font-weight:600;font-size:17px;color:var(--sage-deep);flex:0 0 auto;min-width:84px;}
+  .skill .purpose{font-size:14.5px;color:var(--ink-soft);}
+  .skill[open] summary{border-bottom:1px solid var(--line-soft);}
+  .skill .body{padding:13px 16px 16px;font-size:14.5px;}
+  .skill ol{margin:0;padding-left:20px;}
+  .skill ol li{margin:5px 0;line-height:1.5;}
+  .urgent{background:linear-gradient(150deg,#22293a,#34425e);color:#eef0f4;border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:18px;box-shadow:var(--shadow);}
+  .urgent h3{font-family:"Fraunces",serif;font-weight:500;font-size:18px;margin:0 0 6px;}
+  .urgent p{font-size:14px;color:rgba(238,240,244,.82);margin:0 0 12px;}
+  .urgent .seq{display:flex;flex-wrap:wrap;gap:8px;}
+  .urgent .step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;font-size:13.5px;}
+  .urgent .step b{color:var(--glow-2);}
+
+  /* step selector */
+  .steps12{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px;}
+  .stepbtn{appearance:none;aspect-ratio:1;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-family:"Fraunces",serif;font-weight:600;font-size:16px;border-radius:10px;cursor:pointer;transition:all .14s;}
+  .stepbtn:hover{border-color:var(--sage);color:var(--ink);}
+  .stepbtn[aria-pressed="true"]{background:var(--sage-deep);border-color:var(--sage-deep);color:#f4f6f2;}
+  .steplabel{font-size:13px;color:var(--ink-faint);margin:-6px 0 14px;}
+  .steplabel b{color:var(--sage-deep);font-weight:600;font-family:"Fraunces",serif;}
+
+  /* compass */
+  .pullquote{font-family:"Fraunces",serif;font-size:20px;line-height:1.35;color:var(--ink);border-left:3px solid var(--clay);padding:4px 0 4px 18px;margin:4px 0 20px;font-weight:500;}
+  .destination{background:linear-gradient(157deg,var(--predawn) 0%,#34344a 60%,#7a6a6a 110%);color:#eee8e2;border-radius:var(--radius);padding:22px 22px 20px;margin:6px 0 8px;box-shadow:var(--shadow);}
+  .destination h3{font-family:"Fraunces",serif;font-weight:500;font-size:19px;margin:0 0 10px;color:#f3e9df;}
+  .destination p{font-size:14.5px;line-height:1.62;color:rgba(238,232,226,.86);margin:0 0 10px;}
+  .destination p:last-child{margin-bottom:0;}
+  details.fold{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:12px;box-shadow:var(--shadow);}
+  details.fold>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold>summary .car{color:var(--ink-faint);transition:transform .2s;font-size:13px;}
+  details.fold[open]>summary .car{transform:rotate(90deg);}
+  details.fold .foldbody{padding:0 18px 18px;}
+
+  /* settings sheet */
+  .sheet{position:fixed;inset:0;background:rgba(30,37,54,.42);display:none;align-items:flex-end;justify-content:center;z-index:50;}
+  .sheet.open{display:flex;}
+  .sheet-card{background:var(--paper);width:100%;max-width:var(--maxw);border-radius:20px 20px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .28s ease both;}
+  @keyframes up{from{transform:translateY(30px);opacity:.6;}to{transform:none;opacity:1;}}
+  .sheet-card h2{font-family:"Fraunces",serif;font-weight:600;font-size:20px;margin:0 0 16px;}
+  .sheet-card .settingrow{margin-bottom:18px;}
+  .sheet-card textarea{min-height:90px;font-size:13px;}
+  .dangerline{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .btn-danger{background:transparent;border:1px solid #c9897e;color:#a85a4d;}
+  .btn-danger:hover{background:#f6ece9;}
+
+  .footnote{font-size:12.5px;color:var(--ink-faint);text-align:center;margin:30px 0 0;line-height:1.55;}
+
+  /* loading */
+  #loading{display:flex;align-items:center;justify-content:center;height:60vh;color:var(--ink-faint);font-size:14px;}
+
+  @media (max-width:480px){
+    .dawn .greet{font-size:24px;}
+    .steps12{grid-template-columns:repeat(4,1fr);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  :focus-visible{outline:2px solid var(--sage-deep);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1 class="display">First Light</h1>
+      <span class="sub">one day at a time</span>
+    </div>
+    <button class="gear" id="openSettings" aria-label="Settings">⚙</button>
+  </div>
+  <div class="topbar-inner" style="padding-bottom:0;">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="morning" aria-selected="true">Morning</button>
+      <button class="tab" role="tab" data-tab="capture" aria-selected="false">Capture</button>
+      <button class="tab" role="tab" data-tab="day" aria-selected="false">The Day</button>
+      <button class="tab" role="tab" data-tab="skills" aria-selected="false">Skills</button>
+      <button class="tab" role="tab" data-tab="recovery" aria-selected="false">Recovery</button>
+      <button class="tab" role="tab" data-tab="care" aria-selected="false">Care</button>
+      <button class="tab" role="tab" data-tab="compass" aria-selected="false">Compass</button>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div id="loading">Opening your morning…</div>
+  <div id="app" style="display:none;">
+
+  <!-- ===================== MORNING ===================== -->
+  <section class="panel active" id="panel-morning" role="tabpanel">
+    <div class="dawn">
+      <p class="eyebrow">Before the house wakes</p>
+      <p class="greet display" id="greet">Good morning.</p>
+      <p class="date" id="todayDate"></p>
+      <span class="streak" id="streak" style="display:none;"></span>
+    </div>
+
+    <p class="lede">A few quiet minutes that belong only to you, before the day asks anything of it. <b>Nothing here is required.</b> Show up however you can.</p>
+
+    <div class="card">
+      <p class="q"><span class="num">i.</span>Three things that are real</p>
+      <p class="hint">Not gratitude as performance. Three things that are actually good right now — however small, however ordinary.</p>
+      <div class="row3" data-morning>
+        <input type="text" data-field="g1" placeholder="One…" />
+        <input type="text" data-field="g2" placeholder="Two…" />
+        <input type="text" data-field="g3" placeholder="Three…" />
+      </div>
+    </div>
+
+    <div class="card" data-morning>
+      <p class="q"><span class="num">ii.</span>Orient before you move</p>
+      <p class="hint">Four questions that turn the day from something to solve into something to live. Answer briefly, or just read them.</p>
+      <div class="fieldgap">
+        <label class="mini">What matters most today?</label>
+        <input type="text" data-field="q_matters" placeholder="If only one thing goes right…" />
+      </div>
+      <div class="fieldgap">
+        <label class="mini">Where is my attention best spent?</label>
+        <input type="text" data-field="q_attention" placeholder="And where is it leaking?" />
+      </div>
+      <div class="fieldgap">
+        <label class="mini">What can I appreciate right now?</label>
+        <input type="text" data-field="q_appreciate" placeholder="Present tense. This morning." />
+      </div>
+      <div>
+        <label class="mini">What is actually mine to carry — and what isn't?</label>
+        <input type="text" data-field="q_carry" placeholder="Set down what was never yours." />
+      </div>
+    </div>
+
+    <div class="card" data-morning>
+      <p class="q"><span class="num">iii.</span>One thing today is just for me</p>
+      <p class="hint">Not a task you'll feel accomplished for finishing. Something you simply enjoy, with no return on investment.</p>
+      <input type="text" data-field="forme" placeholder="Even ten minutes of it counts." />
+    </div>
+
+    <div class="card" data-morning>
+      <p class="q"><span class="num">iv.</span>The skill I'm keeping in my pocket</p>
+      <p class="hint">When you're activated today, the goal isn't to feel calm — it's to respond instead of react. Choose one to carry. (Details live in <b>Skills</b>.)</p>
+      <select data-field="skill" class="fieldgap">
+        <option value="">Choose an anchor skill…</option>
+        <option>STOP — before I do anything</option>
+        <option>TIPP — change my body chemistry fast</option>
+        <option>Check the Facts — does the emotion fit?</option>
+        <option>Opposite Action — act against the urge</option>
+        <option>Radical Acceptance — stop fighting reality</option>
+        <option>Self-Soothe — five senses</option>
+        <option>Wise Mind — emotion + reason together</option>
+      </select>
+      <input type="text" data-field="skill_why" placeholder="Why this one today? (optional)" />
+    </div>
+
+    <div class="card" data-morning>
+      <p class="q"><span class="num">v.</span>Where I'm starting from</p>
+      <p class="hint">No judgment, just data. Naming it is half of regulating it.</p>
+      <label class="mini">Mood</label>
+      <div class="scale fieldgap" data-scale="mood">
+        <button class="chip" data-val="1">Heavy</button>
+        <button class="chip" data-val="2">Low</button>
+        <button class="chip" data-val="3">Steady</button>
+        <button class="chip" data-val="4">Good</button>
+        <button class="chip" data-val="5">Light</button>
+      </div>
+      <input type="hidden" data-field="mood" />
+      <label class="mini">Energy</label>
+      <div class="scale" data-scale="energy">
+        <button class="chip" data-val="1">Empty</button>
+        <button class="chip" data-val="2">Low</button>
+        <button class="chip" data-val="3">Okay</button>
+        <button class="chip" data-val="4">Full</button>
+        <button class="chip" data-val="5">Charged</button>
+      </div>
+      <input type="hidden" data-field="energy" />
+    </div>
+
+    <div class="card" data-morning>
+      <p class="q"><span class="num">vi.</span>One promise I'm keeping to myself today</p>
+      <p class="hint">Small and certain beats large and aspirational. Self-respect is built from promises you actually keep.</p>
+      <input type="text" data-field="promise" placeholder="Something you can finish the day having done." />
+    </div>
+
+    <details class="fold" style="margin-top:18px;">
+      <summary>Revisit an earlier morning <span class="car">›</span></summary>
+      <div class="foldbody">
+        <label class="mini">Pick a date</label>
+        <input type="date" id="pastDate" />
+        <div id="pastView" style="margin-top:12px;"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== CAPTURE ===================== -->
+  <section class="panel" id="panel-capture" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">Capture</h2>
+    <p class="lede">Empty your head here. <b>Capture first, decide later</b> — a time-blind brain loses whatever isn't written down, and half of what feels urgent at 6am isn't. This is the net.</p>
+
+    <div class="card tight">
+      <textarea id="capInput" placeholder="What's rattling around? Dump it here — one thought or a dozen."></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+        <button class="btn btn-primary" id="capAdd">Capture it</button>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin:18px 0 10px;">
+      <span class="sectiontitle" style="margin:0;">In the net</span>
+      <span style="margin-left:auto;font-size:13px;color:var(--ink-faint);">tap a tag to triage</span>
+    </div>
+    <div id="capList"></div>
+  </section>
+
+  <!-- ===================== THE DAY ===================== -->
+  <section class="panel" id="panel-day" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">The Day</h2>
+    <p class="lede">Win the first hour and the day stops feeling like chaos from the start. <b>The routine matters more than any single task inside it</b> — same shape, every day, until it runs without you deciding.</p>
+
+    <span class="sectiontitle">The hour before they wake</span>
+    <div class="card">
+      <p class="hint">Your morning, in order. Edit these to fit your real life — then just follow the list instead of deciding each step at dawn. Boxes reset every day.</p>
+      <div id="routineList"></div>
+      <div class="additem">
+        <input type="text" id="routineInput" placeholder="Add a step…" />
+        <button class="btn btn-ghost" id="routineAdd">Add</button>
+      </div>
+    </div>
+
+    <span class="sectiontitle">If nothing else, these three</span>
+    <div class="card" data-day>
+      <p class="hint">Cap the day at three real priorities. More than three isn't ambition — it's how the whole list gets abandoned.</p>
+      <div class="row3">
+        <input type="text" data-field="a1" placeholder="One…" />
+        <input type="text" data-field="a2" placeholder="Two…" />
+        <input type="text" data-field="a3" placeholder="Three…" />
+      </div>
+    </div>
+
+    <span class="sectiontitle">Closing the day</span>
+    <div class="card">
+      <p class="hint">A short wind-down protects tomorrow's morning. Tonight's calm is tomorrow's head start.</p>
+      <div id="eveningList"></div>
+      <div class="additem">
+        <input type="text" id="eveningInput" placeholder="Add an evening step…" />
+        <button class="btn btn-ghost" id="eveningAdd">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section class="panel" id="panel-skills" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">Skills</h2>
+    <p class="lede">The space between stimulus and response is where your life happens. These are the tools that widen it — <b>respond, don't react.</b></p>
+
+    <div class="urgent">
+      <h3 class="display">Activated right now?</h3>
+      <p>Don't read the whole page. Run this:</p>
+      <div class="seq">
+        <span class="step"><b>1.</b> STOP — freeze, hands still</span>
+        <span class="step"><b>2.</b> Breathe out longer than you breathe in</span>
+        <span class="step"><b>3.</b> If the body's flooded → TIPP</span>
+        <span class="step"><b>4.</b> Then, and only then, choose</span>
+      </div>
+    </div>
+
+    <details class="skill" open>
+      <summary><span class="abbr">STOP</span><span class="purpose">The pause that prevents the thing you'd regret.</span></summary>
+      <div class="body"><ol>
+        <li><b>S</b>top. Do not move, do not speak, do not send. Freeze the moment.</li>
+        <li><b>T</b>ake a step back. Physically or mentally. Breathe.</li>
+        <li><b>O</b>bserve. What's happening inside you and around you, as facts.</li>
+        <li><b>P</b>roceed mindfully. Ask what the wise next move is, then make it.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">TIPP</span><span class="purpose">When emotion has hijacked the body, change the chemistry first.</span></summary>
+      <div class="body"><ol>
+        <li><b>T</b>emperature. Cold water on the face or hold something cold; it down-shifts the nervous system fast.</li>
+        <li><b>I</b>ntense exercise. A short burst — stairs, brisk walk — to burn off the surge.</li>
+        <li><b>P</b>aced breathing. Exhale longer than you inhale (e.g. in 4, out 6).</li>
+        <li><b>P</b>aired muscle relaxation. Tense on the inhale, release on the exhale.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">Facts</span><span class="purpose">Check whether the emotion fits the situation as it actually is.</span></summary>
+      <div class="body"><ol>
+        <li>Name the emotion and its intensity.</li>
+        <li>State the event that prompted it — just the observable facts.</li>
+        <li>Notice the interpretation you've added. Is it the only one?</li>
+        <li>Ask: does the emotion, and its intensity, fit the actual facts? If not, the facts are the intervention.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">Opposite</span><span class="purpose">When the emotion doesn't fit or doesn't help, act against its urge.</span></summary>
+      <div class="body"><ol>
+        <li>Identify the urge the emotion is pushing (withdraw, lash out, avoid, over-explain).</li>
+        <li>Confirm acting on it won't serve you.</li>
+        <li>Do the opposite, fully and wholeheartedly — approach instead of avoid, soften instead of attack.</li>
+        <li>Repeat until the emotion loosens its grip.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">Accept</span><span class="purpose">Radical acceptance — stop fighting the reality that's already here.</span></summary>
+      <div class="body"><ol>
+        <li>Name what is, without the layer of <i>it shouldn't be this way</i>.</li>
+        <li>Acceptance is not approval and not surrender — it's releasing the second arrow of resistance.</li>
+        <li>Notice where you're clenched against reality; let the body unclench.</li>
+        <li>Turn your energy from the unchangeable toward the next right action.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">Soothe</span><span class="purpose">Self-soothe through the five senses when you need to come down gently.</span></summary>
+      <div class="body"><ol>
+        <li>Sight — something that steadies you to look at.</li>
+        <li>Sound — music, quiet, a voice, birds.</li>
+        <li>Smell — coffee, air, something clean.</li>
+        <li>Taste — tea, something warm, slow.</li>
+        <li>Touch — warmth, weight, texture, your own hand on your chest.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">Wise</span><span class="purpose">Wise Mind — the overlap of emotion and reason.</span></summary>
+      <div class="body"><ol>
+        <li>Emotion mind alone reacts; reason mind alone goes cold.</li>
+        <li>Wise mind is the quiet place where both are heard.</li>
+        <li>Ask the question, then wait for the answer that feels settled rather than urgent.</li>
+        <li>You already have it. The work is getting quiet enough to hear it.</li>
+      </ol></div>
+    </details>
+
+    <details class="skill">
+      <summary><span class="abbr">DEAR&nbsp;MAN</span><span class="purpose">Ask for something, or say no, without over-functioning.</span></summary>
+      <div class="body"><ol>
+        <li><b>D</b>escribe the facts. <b>E</b>xpress how you feel. <b>A</b>ssert the ask clearly. <b>R</b>einforce why it matters.</li>
+        <li><b>M</b>indful — stay on point, don't get pulled off. <b>A</b>ppear confident. <b>N</b>egotiate where you can.</li>
+        <li>You don't have to argue anyone into understanding. State it once, well, and let it stand.</li>
+      </ol></div>
+    </details>
+  </section>
+
+  <!-- ===================== RECOVERY ===================== -->
+  <section class="panel" id="panel-recovery" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">Recovery</h2>
+    <p class="lede">The work, one day at a time. <b>This is yours</b> — the framing below is only scaffolding; your own words are the actual program.</p>
+
+    <span class="sectiontitle">The step I'm with right now</span>
+    <div class="card">
+      <div class="steps12" id="steps12"></div>
+      <p class="steplabel" id="stepLabel"></p>
+      <div class="fieldgap" data-recovery-step>
+        <label class="mini">What this step is asking of me right now</label>
+        <textarea data-field="step_means" placeholder="In your own words — not the textbook's."></textarea>
+      </div>
+      <div data-recovery-step>
+        <label class="mini">One thing it asks me to do today</label>
+        <input type="text" data-field="step_action" placeholder="A single, concrete action." />
+      </div>
+    </div>
+
+    <span class="sectiontitle">Tonight's inventory</span>
+    <div class="card" data-recovery-inv>
+      <p class="hint">A short, honest look back — accountability without shame. Saved by date, so the pattern becomes visible over time.</p>
+      <div class="fieldgap">
+        <label class="mini">Where was I resentful, fearful, dishonest, or self-seeking today?</label>
+        <textarea data-field="inv_resent" placeholder="Name it plainly. Naming is not punishing."></textarea>
+      </div>
+      <div class="fieldgap">
+        <label class="mini">Where do I owe an amend — to someone, or to myself?</label>
+        <textarea data-field="inv_amend" placeholder="Owing yourself an amend counts."></textarea>
+      </div>
+      <div class="fieldgap">
+        <label class="mini">What did I do well that I'd skip past if I didn't write it down?</label>
+        <textarea data-field="inv_well" placeholder="You're allowed to give yourself credit here."></textarea>
+      </div>
+      <div>
+        <label class="mini">What do I want to do differently tomorrow?</label>
+        <input type="text" data-field="inv_diff" placeholder="One adjustment, not a whole new self." />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CARE ===================== -->
+  <section class="panel" id="panel-care" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">Care</h2>
+    <p class="lede">Health here isn't a number. It's whether you treated your body like it belongs to someone you're responsible for. <b>Consistency over intensity</b> — a small kind thing every day beats a perfect plan you abandon by Thursday.</p>
+
+    <span class="sectiontitle">Today, did I…</span>
+    <div class="card">
+      <p class="hint">Your own definition of a cared-for day. Edit this list to mean what it means to you. Boxes reset each day.</p>
+      <div id="careList"></div>
+      <div class="additem">
+        <input type="text" id="careInput" placeholder="Add something that counts as caring for yourself…" />
+        <button class="btn btn-ghost" id="careAdd">Add</button>
+      </div>
+    </div>
+
+    <span class="sectiontitle">Time that was mine</span>
+    <div class="card" data-care-day>
+      <p class="hint">The thing you did purely because you wanted to. If the answer is "nothing yet," let that be information, not a verdict.</p>
+      <input type="text" data-field="metime" placeholder="What did I do today that was just for me?" />
+    </div>
+  </section>
+
+  <!-- ===================== COMPASS ===================== -->
+  <section class="panel" id="panel-compass" role="tabpanel">
+    <h2 class="display" style="font-size:26px;margin:6px 0 0;">Compass</h2>
+    <p class="lede">When the daily work blurs, this is the why underneath it. Read it on the hard mornings.</p>
+
+    <p class="pullquote">Will this make me a better mother five years from now?</p>
+
+    <span class="sectiontitle">Why I'm doing all of this</span>
+    <div class="card" data-compass>
+      <p class="hint">Pre-filled from your own words. Make it yours — edit anything that doesn't ring true.</p>
+      <textarea data-field="why" style="min-height:150px;"></textarea>
+    </div>
+
+    <span class="sectiontitle">The honest mirror</span>
+    <div class="card" data-compass>
+      <p class="hint">The patterns that hold you back — named as growth edges, not as a verdict on who you are. This is the strategist's notes, kept compassionately.</p>
+      <textarea data-field="workingon" style="min-height:160px;"></textarea>
+    </div>
+
+    <span class="sectiontitle">The evening I'm working toward</span>
+    <div class="destination">
+      <h3 class="display">A summer evening, five years out</h3>
+      <p>The kids are playing in the yard. Your phone is somewhere inside the house. There are unanswered messages and a few things still undone for tomorrow, something at work is mildly irritating, the lawn isn't perfect, the house isn't perfect, you aren't perfect.</p>
+      <p>And for the first time in a long while, none of it feels urgent. You're not solving, not preparing, not proving. You're just there.</p>
+      <p>The thought that crosses your mind is simply: <i>this is what I was working so hard for.</i> Not the next credential or milestone. The ability to live your own life instead of standing outside it, grading it.</p>
+    </div>
+
+    <details class="fold" style="margin-top:20px;">
+      <summary>Weekly review <span class="car">›</span></summary>
+      <div class="foldbody" data-weekly>
+        <p class="hint">A short zoom-out, once a week. Saved by week.</p>
+        <div class="fieldgap">
+          <label class="mini">Where did I respond instead of react this week?</label>
+          <textarea data-field="w_respond" placeholder="Catch yourself doing it right."></textarea>
+        </div>
+        <div class="fieldgap">
+          <label class="mini">Where did I over-function — carry what wasn't mine?</label>
+          <textarea data-field="w_over" placeholder="The thing you tried to fix that wasn't yours to fix."></textarea>
+        </div>
+        <div class="fieldgap">
+          <label class="mini">Where did my actions match my values — and where didn't they?</label>
+          <textarea data-field="w_values" placeholder="Both halves. No flinching, no shame."></textarea>
+        </div>
+        <div>
+          <label class="mini">What system would make next week easier? (a system, not more willpower)</label>
+          <input type="text" data-field="w_system" placeholder="Change the environment, not the effort." />
+        </div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>Monthly audit <span class="car">›</span></summary>
+      <div class="foldbody" data-monthly>
+        <p class="hint">One honest line per domain. Saved by month.</p>
+        <div class="fieldgap"><label class="mini">Mental &amp; emotional</label><input type="text" data-field="m_mental" /></div>
+        <div class="fieldgap"><label class="mini">Parenting &amp; presence</label><input type="text" data-field="m_parent" /></div>
+        <div class="fieldgap"><label class="mini">Recovery</label><input type="text" data-field="m_recovery" /></div>
+        <div class="fieldgap"><label class="mini">Body &amp; rest</label><input type="text" data-field="m_body" /></div>
+        <div class="fieldgap"><label class="mini">Money</label><input type="text" data-field="m_money" /></div>
+        <div class="fieldgap"><label class="mini">Relationships &amp; boundaries</label><input type="text" data-field="m_rel" /></div>
+        <div class="fieldgap"><label class="mini">Work &amp; the practice you're building</label><input type="text" data-field="m_work" /></div>
+        <div class="fieldgap"><label class="mini">Self-respect — did I keep my promises to myself?</label><input type="text" data-field="m_self" /></div>
+        <div><label class="mini">The one change with the most leverage next month</label><input type="text" data-field="m_leverage" placeholder="If you only change one thing." /></div>
+      </div>
+    </details>
+  </section>
+
+  <p class="footnote">Everything you write saves to this device automatically and stays private to you.<br>This is a companion for the work — not a substitute for your therapist, your sponsor, or your own clinical judgment.</p>
+
+  </div><!-- /app -->
+</div><!-- /wrap -->
+
+<!-- settings sheet -->
+<div class="sheet" id="settingsSheet">
+  <div class="sheet-card">
+    <h2 class="display">Settings</h2>
+    <div class="settingrow">
+      <label class="mini">The name you'd like to be greeted by</label>
+      <input type="text" id="nameInput" placeholder="Your name" />
+    </div>
+    <div class="settingrow">
+      <label class="mini">Back up your words</label>
+      <p class="hint" style="margin-bottom:8px;">Copy this text somewhere safe to keep a copy of everything you've written.</p>
+      <textarea id="exportBox" readonly placeholder="Tap ‘Gather everything’ to fill this."></textarea>
+      <div style="margin-top:8px;"><button class="btn btn-ghost" id="exportBtn">Gather everything</button></div>
+    </div>
+    <div class="settingrow">
+      <label class="mini">Start over</label>
+      <p class="hint" style="margin-bottom:8px;">Permanently erases everything saved here. There's no undo.</p>
+      <div class="dangerline">
+        <button class="btn btn-danger" id="resetBtn">Erase everything</button>
+        <button class="btn btn-primary" id="closeSettings">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- storage wrapper ---------- */
+  const store = {
+    async get(key){
+      try{ const r = await window.storage.get(key); return r ? JSON.parse(r.value) : null; }
+      catch(e){ return null; }
+    },
+    async set(key,val){
+      try{ await window.storage.set(key, JSON.stringify(val)); return true; }
+      catch(e){ console.error("save failed",e); return false; }
+    },
+    async del(key){ try{ await window.storage.delete(key); }catch(e){} },
+    async list(prefix){ try{ const r = await window.storage.list(prefix||""); return (r&&r.keys)||[]; }catch(e){ return []; } }
+  };
+
+  /* ---------- date helpers ---------- */
+  function dkey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function prettyDate(d){ d=d||new Date(); return d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}); }
+  function weekKey(d){ d=d||new Date(); const t=new Date(d); t.setHours(0,0,0,0); t.setDate(t.getDate()+3-((t.getDay()+6)%7)); const w1=new Date(t.getFullYear(),0,4); const n=1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7); return t.getFullYear()+"-W"+String(n).padStart(2,"0"); }
+  function monthKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+  const TODAY = dkey();
+
+  /* ---------- toast ---------- */
+  let toastT;
+  const toastEl = document.getElementById("toast");
+  function toast(msg){
+    toastEl.textContent = msg||"Saved";
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(()=>toastEl.classList.remove("show"),1100);
+  }
+  function debounce(fn,ms){ let t; return function(){ const a=arguments,c=this; clearTimeout(t); t=setTimeout(()=>fn.apply(c,a),ms); }; }
+
+  /* ---------- generic field group: serialize [data-field] in a container ---------- */
+  function collect(container){
+    const o={};
+    container.querySelectorAll("[data-field]").forEach(el=>{ o[el.getAttribute("data-field")] = el.value; });
+    return o;
+  }
+  function fill(container,data){
+    container.querySelectorAll("[data-field]").forEach(el=>{ el.value = (data && data[el.getAttribute("data-field")]) || ""; });
+  }
+  // bind every container sharing the same storage key (used for morning, which spans several cards)
+  function bindGroup(selector,keyFn,onAfterSave){
+    const containers = Array.from(document.querySelectorAll(selector));
+    if(!containers.length) return {save:()=>{},load:()=>{}};
+    const save = debounce(async ()=>{
+      const merged={};
+      containers.forEach(c=>Object.assign(merged,collect(c)));
+      await store.set(keyFn(), merged);
+      toast();
+      if(onAfterSave) onAfterSave(merged);
+    },450);
+    containers.forEach(c=>{
+      c.addEventListener("input", save);
+      c.addEventListener("change", save);
+    });
+    async function load(){
+      const data = await store.get(keyFn()) || {};
+      containers.forEach(c=>fill(c,data));
+      return data;
+    }
+    return {save,load,containers};
+  }
+
+  /* ---------- MORNING ---------- */
+  const morningGroup = bindGroup("[data-morning]", ()=> "morning:"+TODAY, async (merged)=>{
+    // record that this morning has activity, for the "mornings shown up" count
+    const hasContent = Object.values(merged).some(v=>v && String(v).trim());
+    if(hasContent){
+      let idx = await store.get("morning-index") || [];
+      if(!idx.includes(TODAY)){ idx.push(TODAY); await store.set("morning-index", idx); renderStreak(idx.length); }
+    }
+  });
+
+  // scales (mood / energy)
+  document.querySelectorAll("[data-scale]").forEach(scale=>{
+    const hidden = scale.parentElement.querySelector('input[data-field="'+scale.getAttribute("data-scale")+'"]');
+    scale.querySelectorAll(".chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        const v = chip.getAttribute("data-val");
+        const already = chip.getAttribute("aria-pressed")==="true";
+        scale.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+        if(already){ hidden.value=""; }
+        else { chip.setAttribute("aria-pressed","true"); hidden.value=v; }
+        hidden.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+    });
+  });
+  function restoreScales(data){
+    document.querySelectorAll("[data-scale]").forEach(scale=>{
+      const name = scale.getAttribute("data-scale");
+      const val = data[name];
+      scale.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c.getAttribute("data-val")===val ? "true":"false"));
+    });
+  }
+
+  function renderStreak(n){
+    const el = document.getElementById("streak");
+    if(n>0){ el.style.display="inline-flex"; el.innerHTML = "You've shown up <b>"+n+"</b> "+(n===1?"morning":"mornings"); }
+  }
+
+  // revisit a past morning
+  const pastDate = document.getElementById("pastDate");
+  const pastView = document.getElementById("pastView");
+  pastDate.max = TODAY;
+  pastDate.addEventListener("change", async ()=>{
+    if(!pastDate.value){ pastView.innerHTML=""; return; }
+    const d = await store.get("morning:"+pastDate.value);
+    if(!d){ pastView.innerHTML = '<p class="empty">Nothing saved for that morning.</p>'; return; }
+    const lines=[];
+    const add=(label,val)=>{ if(val&&String(val).trim()) lines.push('<p style="margin:6px 0;font-size:14px;"><b style="color:var(--sage-deep);">'+label+':</b> '+escapeHtml(val)+'</p>'); };
+    add("Grateful for", [d.g1,d.g2,d.g3].filter(x=>x&&x.trim()).join(" · "));
+    add("Matters most", d.q_matters);
+    add("Mine to carry", d.q_carry);
+    add("Just for me", d.forme);
+    add("Anchor skill", d.skill);
+    add("Promise", d.promise);
+    pastView.innerHTML = lines.length ? lines.join("") : '<p class="empty">That morning was left mostly blank — that\'s allowed too.</p>';
+  });
+
+  /* ---------- CAPTURE ---------- */
+  const capInput = document.getElementById("capInput");
+  const capList = document.getElementById("capList");
+  let captures = [];
+  const TAGS = [["do","Do"],["decide","Decide"],["delegate","Delegate"],["drop","Drop"]];
+
+  async function loadCaptures(){ captures = await store.get("captures") || []; renderCaptures(); }
+  const saveCaptures = debounce(async ()=>{ await store.set("captures", captures); },300);
+
+  function renderCaptures(){
+    if(!captures.length){ capList.innerHTML = '<p class="empty">Nothing captured yet. The point is to write it down the moment it shows up — not to act on it now.</p>'; return; }
+    capList.innerHTML = "";
+    captures.forEach(item=>{
+      const row = document.createElement("div");
+      row.className = "caprow"+(item.done?" done":"");
+      const txt = document.createElement("div"); txt.className="captext"; txt.textContent=item.text;
+      const meta = document.createElement("div"); meta.className="capmeta";
+      const time = document.createElement("span"); time.className="captime"; time.textContent=item.when;
+      meta.appendChild(time);
+      TAGS.forEach(([k,label])=>{
+        const b=document.createElement("button");
+        b.className="tg "+k+(item.tag===k?" on":"");
+        b.textContent=label;
+        b.addEventListener("click",()=>{ item.tag = item.tag===k?null:k; saveCaptures(); renderCaptures(); });
+        meta.appendChild(b);
+      });
+      const done=document.createElement("button"); done.className="iconbtn"; done.title="Done"; done.textContent= item.done?"↺":"✓";
+      done.addEventListener("click",()=>{ item.done=!item.done; saveCaptures(); renderCaptures(); });
+      const del=document.createElement("button"); del.className="iconbtn"; del.title="Delete"; del.textContent="✕";
+      del.addEventListener("click",()=>{ captures = captures.filter(c=>c.id!==item.id); saveCaptures(); renderCaptures(); });
+      meta.appendChild(done); meta.appendChild(del);
+      row.appendChild(txt); row.appendChild(meta);
+      capList.appendChild(row);
+    });
+  }
+  function addCapture(){
+    const v = capInput.value.trim();
+    if(!v) return;
+    captures.unshift({ id:Date.now()+""+Math.random().toString(36).slice(2,6), text:v, tag:null, done:false, when:new Date().toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) });
+    capInput.value="";
+    saveCaptures(); renderCaptures(); toast("Captured");
+  }
+  document.getElementById("capAdd").addEventListener("click", addCapture);
+  capInput.addEventListener("keydown", e=>{ if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){ addCapture(); } });
+
+  /* ---------- editable lists (routine / evening / care) ---------- */
+  function makeList(opts){
+    // opts: {listEl, defKey, dailyKey, defaults, addInput, addBtn, withTime, dailyField?}
+    let def = [];   // [{text, time?}]
+    const listEl = opts.listEl;
+    const saveDef = debounce(async ()=>{ await store.set(opts.defKey, def); },300);
+    let ticks = {};
+    const saveTicks = debounce(async ()=>{ await store.set(opts.dailyKey(), ticks); },300);
+
+    async function load(){
+      def = await store.get(opts.defKey);
+      if(def===null){ def = opts.defaults.slice(); await store.set(opts.defKey, def); }
+      ticks = await store.get(opts.dailyKey()) || {};
+      render();
+    }
+    function render(){
+      listEl.innerHTML="";
+      if(!def.length){ listEl.innerHTML='<p class="empty">Add your first step below.</p>'; return; }
+      def.forEach((it,i)=>{
+        const row=document.createElement("div"); row.className="listrow";
+        const cb=document.createElement("input"); cb.type="checkbox"; cb.className="check"; cb.checked=!!ticks[i];
+        cb.addEventListener("change",()=>{ ticks[i]=cb.checked; saveTicks(); });
+        const tx=document.createElement("input"); tx.type="text"; tx.className="ltext"; tx.value=it.text;
+        tx.addEventListener("input",()=>{ def[i].text=tx.value; saveDef(); });
+        row.appendChild(cb); row.appendChild(tx);
+        if(opts.withTime){
+          const tm=document.createElement("input"); tm.type="text"; tm.className="ltime"; tm.placeholder="—"; tm.value=it.time||"";
+          tm.addEventListener("input",()=>{ def[i].time=tm.value; saveDef(); });
+          row.appendChild(tm);
+        }
+        const del=document.createElement("button"); del.className="iconbtn"; del.textContent="✕"; del.title="Remove";
+        del.addEventListener("click",()=>{ def.splice(i,1); delete ticks[i]; saveDef(); saveTicks(); render(); });
+        row.appendChild(del);
+        listEl.appendChild(row);
+      });
+    }
+    function add(){
+      const v=opts.addInput.value.trim(); if(!v) return;
+      def.push(opts.withTime?{text:v,time:""}:{text:v});
+      opts.addInput.value=""; saveDef(); render();
+    }
+    opts.addBtn.addEventListener("click", add);
+    opts.addInput.addEventListener("keydown",e=>{ if(e.key==="Enter"){ add(); } });
+    return {load};
+  }
+
+  const routine = makeList({
+    listEl:document.getElementById("routineList"),
+    defKey:"routine-def",
+    dailyKey:()=> "routine-done:"+TODAY,
+    withTime:true,
+    addInput:document.getElementById("routineInput"),
+    addBtn:document.getElementById("routineAdd"),
+    defaults:[
+      {text:"Wake before the kids — even fifteen minutes",time:"5:45"},
+      {text:"Feet on the floor, glass of water",time:""},
+      {text:"Open First Light, sit with the morning",time:""},
+      {text:"Move my body a little — stretch, walk, anything",time:""},
+      {text:"Coffee in the quiet, no screen",time:""}
+    ]
+  });
+  const evening = makeList({
+    listEl:document.getElementById("eveningList"),
+    defKey:"evening-def",
+    dailyKey:()=> "evening-done:"+TODAY,
+    withTime:false,
+    addInput:document.getElementById("eveningInput"),
+    addBtn:document.getElementById("eveningAdd"),
+    defaults:[
+      {text:"Set out what tomorrow morning needs"},
+      {text:"One tidy loop of the main room"},
+      {text:"Tonight's inventory in Recovery"},
+      {text:"Screen down at a set time"}
+    ]
+  });
+  const care = makeList({
+    listEl:document.getElementById("careList"),
+    defKey:"care-def",
+    dailyKey:()=> "care-done:"+TODAY,
+    withTime:false,
+    addInput:document.getElementById("careInput"),
+    addBtn:document.getElementById("careAdd"),
+    defaults:[
+      {text:"Moved my body in a way I actually liked"},
+      {text:"Ate something that genuinely nourished me"},
+      {text:"Drank enough water"},
+      {text:"Got outside, even briefly"},
+      {text:"Did one thing purely because I enjoy it"},
+      {text:"Headed for bed at a kind hour"}
+    ]
+  });
+
+  /* ---------- THE DAY anchors (date-keyed) ---------- */
+  const dayGroup = bindGroup("[data-day]", ()=> "day:"+TODAY);
+  const careDayGroup = bindGroup("[data-care-day]", ()=> "care-extra:"+TODAY);
+
+  /* ---------- RECOVERY ---------- */
+  const STEP_PRINCIPLES = ["Honesty","Hope","Surrender","Courage","Integrity","Willingness","Humility","Accountability","Amends","Maintenance","Connection","Service"];
+  const STEP_THEMES = [
+    "Honesty — admitting that, on my own, I couldn't control this, and that life had become unmanageable.",
+    "Hope — coming to believe that something greater than my own willpower could help restore me.",
+    "Surrender — deciding to hand over my will and my life to that care, however I understand it.",
+    "Courage — taking a searching and fearless look at myself, the good and the hard.",
+    "Integrity — admitting the exact nature of my wrongs, to myself and to another person.",
+    "Willingness — becoming ready to let the old patterns go.",
+    "Humility — asking, sincerely, for my shortcomings to be lifted.",
+    "Accountability — listing those I've harmed and becoming willing to make it right.",
+    "Amends — making direct amends where I can, except where it would cause more harm.",
+    "Maintenance — continuing to take inventory and admitting promptly when I'm wrong.",
+    "Connection — deepening conscious contact through prayer, meditation, or stillness.",
+    "Service — carrying what I've found to others and practicing these principles everywhere."
+  ];
+  const stepsWrap = document.getElementById("steps12");
+  const stepLabel = document.getElementById("stepLabel");
+  const recStepGroup = bindGroup("[data-recovery-step]", ()=> "recovery-step:"+ (currentStep||1));
+  const recInvGroup = bindGroup("[data-recovery-inv]", ()=> "inventory:"+TODAY);
+  let currentStep = 1;
+
+  for(let i=1;i<=12;i++){
+    const b=document.createElement("button");
+    b.className="stepbtn"; b.textContent=i; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", async ()=>{
+      currentStep=i;
+      stepsWrap.querySelectorAll(".stepbtn").forEach((x,idx)=>x.setAttribute("aria-pressed", idx===i-1?"true":"false"));
+      stepLabel.innerHTML = "<b>Step "+i+" · "+STEP_PRINCIPLES[i-1]+"</b> — "+STEP_THEMES[i-1];
+      await store.set("recovery-current", i);
+      await recStepGroup.load();
+    });
+    stepsWrap.appendChild(b);
+  }
+  async function initRecovery(){
+    currentStep = await store.get("recovery-current") || 1;
+    stepsWrap.querySelectorAll(".stepbtn").forEach((x,idx)=>x.setAttribute("aria-pressed", idx===currentStep-1?"true":"false"));
+    stepLabel.innerHTML = "<b>Step "+currentStep+" · "+STEP_PRINCIPLES[currentStep-1]+"</b> — "+STEP_THEMES[currentStep-1];
+    await recStepGroup.load();
+    await recInvGroup.load();
+  }
+
+  /* ---------- COMPASS ---------- */
+  const compassGroup = bindGroup("[data-compass]", ()=> "compass");
+  const weeklyGroup = bindGroup("[data-weekly]", ()=> "weekly:"+weekKey());
+  const monthlyGroup = bindGroup("[data-monthly]", ()=> "monthly:"+monthKey());
+
+  const COMPASS_WHY_DEFAULT =
+"I'm doing this to take everything I've been through, and everything I've lost, and make it worth having lost — to finally reach the version of myself I was always meant to become, and live up to my full potential instead of circling it.\n\n"+
+"I am a mother before anything else. Almost every real decision runs through one question: will this make me a better mother five years from now? I want my children to remember how I made them feel — calm, safe, present, dependable — far more than anything I ever bought or achieved.\n\n"+
+"I don't want intensity. I want consistency. Discipline over motivation, integrity over appearance, progress over perfection. Not a perfect person — a deeply intentional one.";
+
+  const COMPASS_WORKINGON_DEFAULT =
+"I fuse my identity to my performance, so an unfinished task can feel like a personal failure instead of just an unfinished task. I'm learning the difference between responsibility and ownership.\n\n"+
+"I over-function. I try to carry relationships by myself, over-explain, and argue people into understanding — as if enough effort could solve every interpersonal problem. The better question is 'is this reciprocal?' rather than 'what more can I do?'\n\n"+
+"I hold myself to standards I'd never impose on anyone else, and I confuse self-criticism with accountability. I want accountability without shame, and self-compassion that still asks something of me.\n\n"+
+"My ADHD isn't a character flaw — it's an operating system that needs better systems, not simpler goals: fewer decisions, automated routines, environmental supports, mornings and evenings over the scattered middle.\n\n"+
+"The shift I'm working toward: from 'what am I missing / what should I be doing / what still needs fixing' to 'what matters most today / where is my attention best spent / what can I appreciate / what is actually mine to carry.'";
+
+  /* ---------- tabs ---------- */
+  const panels = {
+    morning:document.getElementById("panel-morning"),
+    capture:document.getElementById("panel-capture"),
+    day:document.getElementById("panel-day"),
+    skills:document.getElementById("panel-skills"),
+    recovery:document.getElementById("panel-recovery"),
+    care:document.getElementById("panel-care"),
+    compass:document.getElementById("panel-compass")
+  };
+  const loaded = {};
+  async function ensureLoaded(name){
+    if(loaded[name]) return; loaded[name]=true;
+    if(name==="capture") await loadCaptures();
+    else if(name==="day"){ await routine.load(); await evening.load(); await dayGroup.load(); }
+    else if(name==="recovery") await initRecovery();
+    else if(name==="care"){ await care.load(); await careDayGroup.load(); }
+    else if(name==="compass"){
+      const c = await compassGroup.load();
+      const whyEl = panels.compass.querySelector('[data-field="why"]');
+      const woEl = panels.compass.querySelector('[data-field="workingon"]');
+      if(!c.why) whyEl.value = COMPASS_WHY_DEFAULT;
+      if(!c.workingon) woEl.value = COMPASS_WORKINGON_DEFAULT;
+      await weeklyGroup.load(); await monthlyGroup.load();
+    }
+  }
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click", async ()=>{
+      const name = tab.getAttribute("data-tab");
+      document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected","false"));
+      tab.setAttribute("aria-selected","true");
+      Object.values(panels).forEach(p=>p.classList.remove("active"));
+      panels[name].classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+      await ensureLoaded(name);
+    });
+  });
+
+  /* ---------- settings ---------- */
+  const sheet=document.getElementById("settingsSheet");
+  const nameInput=document.getElementById("nameInput");
+  document.getElementById("openSettings").addEventListener("click",()=>sheet.classList.add("open"));
+  document.getElementById("closeSettings").addEventListener("click",()=>sheet.classList.remove("open"));
+  sheet.addEventListener("click",e=>{ if(e.target===sheet) sheet.classList.remove("open"); });
+  const saveName = debounce(async ()=>{ await store.set("settings",{name:nameInput.value.trim()}); setGreeting(nameInput.value.trim()); },350);
+  nameInput.addEventListener("input", saveName);
+
+  function setGreeting(name){
+    const h=new Date().getHours();
+    const part = h<5?"Still early":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+    document.getElementById("greet").textContent = name ? (part+", "+name+".") : (part+".");
+  }
+
+  document.getElementById("exportBtn").addEventListener("click", async ()=>{
+    const keys = await store.list("");
+    const dump={};
+    for(const k of keys){ dump[k] = await store.get(k); }
+    document.getElementById("exportBox").value = JSON.stringify(dump,null,2);
+    toast("Gathered");
+  });
+  document.getElementById("resetBtn").addEventListener("click", async ()=>{
+    if(!confirm("Erase everything saved in First Light? This cannot be undone.")) return;
+    const keys = await store.list("");
+    for(const k of keys){ await store.del(k); }
+    location.reload();
+  });
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  /* ---------- init ---------- */
+  (async function init(){
+    document.getElementById("todayDate").textContent = prettyDate();
+    const settings = await store.get("settings") || {};
+    if(settings.name) nameInput.value = settings.name;
+    setGreeting(settings.name||"");
+
+    const idx = await store.get("morning-index") || [];
+    renderStreak(idx.length);
+
+    const mData = await morningGroup.load();
+    restoreScales(mData);
+    loaded.morning = true;
+
+    document.getElementById("loading").style.display="none";
+    document.getElementById("app").style.display="block";
+  })();
+
+})();
+</script>
+</body>
+</html>
